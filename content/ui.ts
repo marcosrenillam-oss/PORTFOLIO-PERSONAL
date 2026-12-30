@@ -54,7 +54,7 @@ export const ui = {
     introLabel: { es: "Introducción", en: "Introduction" },
     openToLabel: { es: "Abierto a oportunidades en", en: "Open to opportunities in" },
     selectedWork: { es: "Proyectos seleccionados", en: "Selected work" },
-    selectedWorkNote: { es: "Una selección de proyectos reales, personales y conceptuales.", en: "A selection of professional, personal and concept work." },
+    selectedWorkNote: { es: "Casos de estudio, de la idea al producto publicado.", en: "Case studies, from idea to live product." },
     experienceLabel: { es: "Trayectoria", en: "Experience" },
     skillsLabel: { es: "Habilidades", en: "Skills" },
     ctaTitle: { es: "¿Trabajamos juntos?", en: "Let's work together" },

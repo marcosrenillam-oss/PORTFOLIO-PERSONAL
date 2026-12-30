@@ -39,7 +39,7 @@ export function SelectedWork({ locale, dict, projects }: { locale: Locale; dict:
 
         <div className="mt-20 grid gap-x-8 gap-y-20 md:mt-28 md:grid-cols-12 md:gap-y-32">
           {projects.map((project, i) => {
-            const slot = layout[i % layout.length];
+            const slot = projects.length === 1 ? { col: "md:col-span-10 md:col-start-2", aspect: "16 / 10" } : layout[i % layout.length];
             return (
               <Reveal key={project.slug} className={cn(slot.col)} amount={0.1}>
                 <ProjectCard
@@ -49,7 +49,7 @@ export function SelectedWork({ locale, dict, projects }: { locale: Locale; dict:
                   tone="dark"
                   aspect={slot.aspect}
                   viewLabel={dict.actions.viewProject}
-                  sizes="(min-width: 768px) 60vw, 100vw"
+                  sizes={projects.length === 1 ? "(min-width: 768px) 85vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
                 />
               </Reveal>
             );

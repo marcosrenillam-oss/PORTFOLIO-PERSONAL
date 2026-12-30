@@ -16,13 +16,13 @@ export const person: Person = {
   location: { es: "Madrid, España", en: "Madrid, Spain" },
   availability: { es: "Incorporación inmediata", en: "Available to start immediately" },
   portrait: {
-    // Cut-out from a frame of Marcos's own video (standing, shoulders straight): edges refined with
-    // alpha matting and colour-decontaminated, toned black & white to the palette. The hero crops it on
-    // a baseline and layers the name in depth so it reads as integrated, not as a sticker.
+    // Colour cut-out from Marcos's own photo (Dec 2026, outdoors, beige blazer): background removed with
+    // alpha matting, edges colour-decontaminated, light grade. The hero crops it on a baseline and layers
+    // the name in depth so it reads as integrated, not as a sticker.
     src: "/images/profile/portrait-cutout.png",
-    alt: { es: "Retrato de Marcos Renilla en blanco y negro", en: "Black and white portrait of Marcos Renilla" },
-    width: 745,
-    height: 978,
+    alt: { es: "Marcos Renilla con americana beige", en: "Marcos Renilla in a beige blazer" },
+    width: 683,
+    height: 1645,
     cutout: true,
   },
   aboutPhoto: {

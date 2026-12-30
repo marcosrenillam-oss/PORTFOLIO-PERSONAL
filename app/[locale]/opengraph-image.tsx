@@ -23,6 +23,12 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
     font("instrument-serif/files/instrument-serif-latin-400-italic.woff"),
   ]);
   const [first, ...rest] = person.brandName.toUpperCase().split(" ");
+  // Portrait cut-out on the right, standing on the bottom edge like in the hero.
+  const portrait = person.portrait
+    ? `data:image/png;base64,${(await readFile(path.join(process.cwd(), "public", person.portrait.src))).toString("base64")}`
+    : null;
+  const portraitH = 560;
+  const portraitW = person.portrait ? Math.round((portraitH * person.portrait.width) / person.portrait.height) : 0;
 
   return new ImageResponse(
     (
@@ -37,8 +43,19 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           background: brand.ivory,
           color: brand.charcoal,
           fontFamily: "Grotesk",
+          position: "relative",
         }}
       >
+        {portrait && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={portrait}
+            width={portraitW}
+            height={portraitH}
+            alt=""
+            style={{ position: "absolute", right: 150, bottom: 0 }}
+          />
+        )}
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 3 }}>
           <span>PORTFOLIO</span>
           <span style={{ color: brand.steel }}>ES / EN</span>

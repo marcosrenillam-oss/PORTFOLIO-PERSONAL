@@ -49,7 +49,7 @@ export function ProjectsGallery({ projects, locale, labels }: GalleryProps) {
 
   return (
     <div>
-      {options.length > 2 && (
+      {projects.length > 2 && options.length > 2 && (
         <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
           <LayoutGroup id="project-filters">
             {options.map((o) => (
@@ -75,7 +75,7 @@ export function ProjectsGallery({ projects, locale, labels }: GalleryProps) {
         </div>
       )}
 
-      <motion.ul layout className="mt-14 grid gap-x-8 gap-y-20 md:mt-20 md:grid-cols-2 md:gap-y-28">
+      <motion.ul layout className={cn("mt-14 grid gap-x-8 gap-y-20 md:mt-20 md:gap-y-28", projects.length > 1 && "md:grid-cols-2")}>
         <AnimatePresence mode="popLayout">
           {visible.map((project) => {
             const index = projects.indexOf(project);
@@ -87,7 +87,7 @@ export function ProjectsGallery({ projects, locale, labels }: GalleryProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.7, ease: ease.expo }}
-                className={cn(index % 2 === 1 && "md:mt-40")}
+                className={cn(index % 2 === 1 && "md:mt-40", projects.length === 1 && "md:mx-auto md:w-10/12")}
               >
                 <ProjectCard project={project} locale={locale} index={index} aspect="16 / 10" viewLabel={labels.view} sizes="(min-width: 768px) 50vw, 100vw" />
               </motion.li>

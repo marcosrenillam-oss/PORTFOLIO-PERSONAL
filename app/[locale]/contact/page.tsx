@@ -119,12 +119,6 @@ export default async function ContactPage({ params }: Props) {
               <Txt>{person.location[locale]}</Txt>
             </p>
           </div>
-          <div>
-            <p className="label text-ivory/50">{c.availability}</p>
-            <p className="mt-3 text-lg">
-              <Txt>{person.availability[locale]}</Txt>
-            </p>
-          </div>
         </Reveal>
       </div>
     </section>

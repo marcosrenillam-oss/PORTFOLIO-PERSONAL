@@ -176,5 +176,7 @@ export interface Project {
   inPortfolio: boolean;
   /** Public links: live product, repository, article… */
   links?: { label: Localized; url: string }[];
+  /** Phone screenshots for the home showcase (portrait, same size). Optional. */
+  screens?: ImageAsset[];
   caseStudy: CaseStudy;
 }

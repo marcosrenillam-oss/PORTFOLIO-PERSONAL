@@ -6,8 +6,8 @@
   --color-ivory: #f3f0e9;
   --color-charcoal: #171717;
   --color-stone: #dcd9d2;
-  --color-steel: #8795a3;
-  --color-steel-ink: #5e6b78;
+  --color-steel: #9c9488;
+  --color-steel-ink: #6e675d;
   --color-ink-2: #4a4a47;
   --color-white: #ffffff;
   --color-graphite: #222221;
@@ -160,4 +160,10 @@
   .animate-marquee {
     animation: none;
   }
+}
+
+/* Outlined display type (poster hero). Stroke scales with the font size. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.012em) var(--color-charcoal);
 }

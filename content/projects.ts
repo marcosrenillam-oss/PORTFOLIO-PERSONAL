@@ -96,6 +96,11 @@ export const projects: Project[] = [
     cover: renivyaImg("cover.jpg", "Tres pantallas de Renivya: bienvenida, portada del día y una historia", "Three Renivya screens: welcome, daily front page and a story", 2400, 1500),
     featured: true,
     inPortfolio: true,
+    screens: [
+      renivyaImg("screen-1.jpg", "Bienvenida de Renivya", "Renivya welcome screen", 780, 1328),
+      renivyaImg("screen-2.jpg", "Portada del día con primeras planas", "Daily front page with front-page covers", 780, 1328),
+      renivyaImg("screen-3.jpg", "Noticias por secciones y «En breve»", "Stories by section and news in brief", 780, 1328),
+    ],
     links: [
       { label: { es: "Abrir la app", en: "Open the app" }, url: "https://marcosrenillam-oss.github.io/Renivya/" },
       { label: { es: "Código en GitHub", en: "Code on GitHub" }, url: "https://github.com/marcosrenillam-oss/Renivya" },

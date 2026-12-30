@@ -5,6 +5,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Txt } from "@/components/ui/Txt";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ScrollText } from "@/components/motion/ScrollText";
+import { VelocityMarquee } from "@/components/motion/VelocityMarquee";
 
 export function Intro({ locale, dict, profile }: { locale: Locale; dict: Dictionary; profile: Profile; person: Person }) {
   const fields = profile.openTo[locale];
@@ -16,17 +18,19 @@ export function Intro({ locale, dict, profile }: { locale: Locale; dict: Diction
         </Reveal>
         <div className="md:col-span-9 lg:col-span-8">
           {profile.intro[locale].map((paragraph, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <p
-                className={
-                  i === 0
-                    ? "font-display text-headline font-normal leading-[1.08] tracking-[-0.03em]"
-                    : "mt-6 max-w-2xl text-lede leading-snug text-ink-2"
-                }
-              >
-                <Txt>{paragraph}</Txt>
-              </p>
-            </Reveal>
+            i === 0 ? (
+              <ScrollText
+                key={i}
+                text={paragraph}
+                className="font-display text-headline font-normal leading-[1.08] tracking-[-0.03em]"
+              />
+            ) : (
+              <Reveal key={i} delay={0.08}>
+                <p className="mt-6 max-w-2xl text-lede leading-snug text-ink-2">
+                  <Txt>{paragraph}</Txt>
+                </p>
+              </Reveal>
+            )
           ))}
           <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href={routes.about(locale)} variant="outline">
@@ -44,15 +48,15 @@ export function Intro({ locale, dict, profile }: { locale: Locale; dict: Diction
             <li key={f}>{f}</li>
           ))}
         </ul>
-        <div aria-hidden className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-          <div className="animate-marquee flex shrink-0 items-center whitespace-nowrap">
+        <div aria-hidden>
+          <VelocityMarquee className="[mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             {[...fields, ...fields].map((f, i) => (
               <span key={i} className="flex items-center font-display text-[clamp(1.75rem,4vw,3.25rem)] tracking-[-0.03em]">
                 <span className="px-6 md:px-10">{f}</span>
                 <span className="font-serif text-[0.8em] italic text-steel">&</span>
               </span>
             ))}
-          </div>
+          </VelocityMarquee>
         </div>
       </div>
     </section>

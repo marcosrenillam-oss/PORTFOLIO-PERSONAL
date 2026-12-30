@@ -27,8 +27,12 @@ export function SkillsPreview({ locale, dict, skills }: { locale: Locale; dict: 
             as="li"
             key={skill}
             delay={(i % 3) * 0.06}
-            className="group flex items-baseline gap-5 border-t border-charcoal/15 py-6 md:py-7"
+            className="group relative flex items-baseline gap-5 border-t border-charcoal/15 py-6 md:py-7"
           >
+            <span
+              aria-hidden
+              className="absolute -top-px left-0 h-px w-full origin-left scale-x-0 bg-charcoal transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-x-100"
+            />
             <span className="label w-7 shrink-0 tabular-nums text-steel-ink">{String(i + 1).padStart(2, "0")}</span>
             <span className="font-display text-[clamp(1.3rem,2vw,1.85rem)] leading-[1.1] tracking-[-0.025em] transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-1.5">
               <Txt>{skill}</Txt>

@@ -6,10 +6,10 @@ export const brand = {
   ivory: "#F3F0E9",
   charcoal: "#171717",
   stone: "#DCD9D2",
-  steel: "#8795A3",
+  steel: "#9C9488",
   white: "#FFFFFF",
-  /** Slightly darker steel for small text on ivory (better contrast). */
-  steelInk: "#5E6B78",
+  /** Slightly darker warm grey for small text on ivory (better contrast). */
+  steelInk: "#6E675D",
   /** Muted charcoal for secondary text. */
   ink2: "#4A4A47",
 } as const;
